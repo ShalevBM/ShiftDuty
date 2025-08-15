@@ -1,0 +1,239 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="AdminMaster.Master.cs" Inherits="ShiftDuty.Web.AdminManage.AdminMaster" %> <!-- הצהרת Master: שפה C#, קוד-מאחורי ומחלקה תואמת -->
+
+<!DOCTYPE html> <!-- סוג מסמך תקני -->
+<html lang="he" dir="rtl"> <!-- עברית + RTL -->
+<head runat="server"> <!-- HEAD שרץ בצד שרת (מאפשר Controls של ASP.NET) -->
+    <meta charset="utf-8" /> <!-- תמיכה בעברית -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" /> <!-- רספונסיביות -->
+    <meta name="description" content="" /> <!-- תיאור (אופציונלי) -->
+    <meta name="author" content="" /> <!-- מחבר (אופציונלי) -->
+    <link rel="icon" href="<%: ResolveClientUrl("~/AdminManage/favicon.ico") %>" /> <!-- אייקון לשונית -->
+    <title>Admin | ShiftDuty</title> <!-- כותרת דיפולט -->
+
+    <!-- ===== CSS של TinyDash / ערכת Light-RTL ===== -->
+    <link rel="stylesheet" href="<%: ResolveClientUrl("~/AdminManage/css/simplebar.css") %>" /> <!-- גלילה פנימית -->
+    <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" /> <!-- גופנים -->
+    <link rel="stylesheet" href="<%: ResolveClientUrl("~/AdminManage/css/feather.css") %>" /> <!-- אייקוני Feather -->
+    <link rel="stylesheet" href="<%: ResolveClientUrl("~/AdminManage/css/daterangepicker.css") %>" /> <!-- בוחר טווחי תאריכים -->
+    <link rel="stylesheet" href="<%: ResolveClientUrl("~/AdminManage/css/app-light.css") %>" id="lightTheme" /> <!-- ערכת Light + RTL -->
+
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder> <!-- הזרקת CSS/META ייעודיים -->
+</head>
+
+<body class="vertical light rtl"> <!-- פריסה אנכית, מצב בהיר, RTL -->
+    <form id="form1" runat="server"> <!-- טופס ראשי יחיד לכל האתר -->
+
+        <div class="wrapper"> <!-- מעטפת כללית -->
+
+            <!-- ===== Topbar ===== -->
+            <nav class="topnav navbar navbar-light"> <!-- סרגל עליון -->
+                <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar"> <!-- כפתור פתיחת/סגירת סיידבר -->
+                    <i class="fe fe-menu navbar-toggler-icon"></i> <!-- אייקון תפריט -->
+                </button>
+                <div class="form-inline mr-auto searchform text-muted"> <!-- אזור חיפוש (ויזואלי) -->
+                    <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search" placeholder="חפש..." aria-label="Search" /> <!-- שדה חיפוש -->
+                </div>
+                <ul class="nav"> <!-- פעולות עליונות -->
+
+                    <!-- ▼▼ מתוקן: עוטפים את Literal בתוך span עם קלאסים ▼▼ -->
+                    <li class="nav-item d-flex align-items-center mr-3"> <!-- פריט ניווט להצגת זהות -->
+                        <span class="text-muted small"> <!-- עטיפה נותנת CssClass לכתובית -->
+                            <asp:Literal ID="litUserBox" runat="server"></asp:Literal> <!-- מציג 'שלום, {שם} ({Role})' -->
+                        </span>
+                        &nbsp;|&nbsp; <!-- מפריד ויזואלי קטן -->
+                        <a href="<%: ResolveClientUrl("~/Logout.aspx") %>" class="text-muted small">התנתק</a> <!-- קישור דף Logout -->
+                    </li>
+                    <!-- ▲▲ סוף התיקון ▲▲ -->
+
+                    <li class="nav-item"> <!-- מצב ערכת צבע -->
+                        <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light"><i class="fe fe-sun fe-16"></i></a> <!-- מעבר ערכת צבע -->
+                    </li>
+                    <li class="nav-item"> <!-- קיצורי דרך -->
+                        <a class="nav-link text-muted my-2" href="#" data-toggle="modal" data-target=".modal-shortcut"><span class="fe fe-grid fe-16"></span></a> <!-- קיצורי דרך -->
+                    </li>
+                    <li class="nav-item nav-notif"> <!-- התראות -->
+                        <a class="nav-link text-muted my-2" href="#" data-toggle="modal" data-target=".modal-notif"><span class="fe fe-bell fe-16"></span><span class="dot dot-md bg-success"></span></a> <!-- התראות -->
+                    </li>
+                    <li class="nav-item dropdown"> <!-- תפריט משתמש (אווטאר) -->
+                        <a class="nav-link dropdown-toggle text-muted pr-0" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <span class="avatar avatar-sm mt-2"> <!-- אוואטר -->
+                                <img src="<%: ResolveClientUrl("~/AdminManage/assets/avatars/face-1.jpg") %>" alt="user" class="avatar-img rounded-circle" /> <!-- תמונת דמו -->
+                            </span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right"> <!-- פריטי משתמש -->
+                            <a class="dropdown-item" href="<%: ResolveClientUrl("~/AdminManage/Pages/Settings.aspx") %>">Settings</a> <!-- הגדרות -->
+                            <a class="dropdown-item" href="<%: ResolveClientUrl("~/AdminManage/Pages/AuditLogs.aspx") %>">Audit Logs</a> <!-- יומן מערכת -->
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- ===== Sidebar ===== -->
+            <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar> <!-- סיידבר עם גלילה -->
+                <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle"><i class="fe fe-x"><span class="sr-only"></span></i></a> <!-- סגירה במובייל -->
+                <nav class="vertnav navbar navbar-light"> <!-- ניווט אנכי -->
+
+                    <div class="w-100 mb-4 d-flex"> <!-- לוגו עליון -->
+                        <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="<%: ResolveClientUrl("~/AdminManage/Pages/Dashboard.aspx") %>">
+                            <svg id="logo" class="navbar-brand-img brand-sm" viewBox="0 0 120 120"><g><polygon points="78,105 15,105 24,87 87,87"/><polygon points="96,69 33,69 42,51 105,51"/><polygon points="78,33 15,33 24,15 87,15"/></g></svg> <!-- SVG דמו -->
+                        </a>
+                    </div>
+
+                    <!-- ==== קישורים מותאמים לפרויקט ==== -->
+                    <ul class="navbar-nav flex-fill w-100 mb-2"> <!-- קבוצה ראשית -->
+
+                        <!-- דאשבורד -->
+                        <li class='nav-item <%: Request.Path.EndsWith("/Dashboard.aspx", System.StringComparison.OrdinalIgnoreCase) ? "active" : "" %>'> <!-- הדגשה בדאשבורד -->
+                            <a class="nav-link pl-3" href="<%: ResolveClientUrl("~/AdminManage/Pages/Dashboard.aspx") %>"> <!-- קישור לדאשבורד -->
+                                <i class="fe fe-home fe-16"></i><span class="ml-1 item-text">דאשבורד</span> <!-- אייקון + טקסט -->
+                            </a>
+                        </li>
+
+                        <!-- ניהול משמרות (תת־תפריט) -->
+                        <li class="nav-item dropdown"> <!-- פריט ראשי -->
+                            <a href="#menuShifts" data-toggle="collapse" aria-expanded="false" class="nav-link pl-3 dropdown-toggle"> <!-- כפתור פתיחה -->
+                                <i class="fe fe-calendar fe-16"></i><span class="ml-1 item-text">ניהול משמרות</span> <!-- טקסט -->
+                            </a>
+                            <ul class="collapse list-unstyled pl-4 w-100" id="menuShifts"> <!-- תתי־קישורים -->
+                                <li class='<%: Request.Path.EndsWith("/ShiftTemplates.aspx", System.StringComparison.OrdinalIgnoreCase) ? "active" : "" %>'> <!-- תבניות משמרת -->
+                                    <a class="nav-link pl-3" href="<%: ResolveClientUrl("~/AdminManage/Pages/ShiftTemplates.aspx") %>">
+                                        <span class="ml-1">תבניות משמרת</span>
+                                    </a>
+                                </li>
+                                <li class='<%: Request.Path.EndsWith("/Shifts.aspx", System.StringComparison.OrdinalIgnoreCase) ? "active" : "" %>'> <!-- משמרות -->
+                                    <a class="nav-link pl-3" href="<%: ResolveClientUrl("~/AdminManage/Pages/Shifts.aspx") %>">
+                                        <span class="ml-1">משמרות</span>
+                                    </a>
+                                </li>
+                                <li class='<%: Request.Path.EndsWith("/Assignments.aspx", System.StringComparison.OrdinalIgnoreCase) ? "active" : "" %>'> <!-- שיבוצים -->
+                                    <a class="nav-link pl-3" href="<%: ResolveClientUrl("~/AdminManage/Pages/Assignments.aspx") %>">
+                                        <span class="ml-1">שיבוצים</span>
+                                    </a>
+                                </li>
+                                <li class='<%: Request.Path.EndsWith("/Calendar.aspx", System.StringComparison.OrdinalIgnoreCase) ? "active" : "" %>'> <!-- לוח שנה -->
+                                    <a class="nav-link pl-3" href="<%: ResolveClientUrl("~/AdminManage/Pages/Calendar.aspx") %>">
+                                        <span class="ml-1">לוח שנה</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- עובדים -->
+                        <li class='nav-item <%: Request.Path.EndsWith("/Employees.aspx", System.StringComparison.OrdinalIgnoreCase) ? "active" : "" %>'> <!-- הדגשה לעובדים -->
+                            <a class="nav-link pl-3" href="<%: ResolveClientUrl("~/AdminManage/Pages/Employees.aspx") %>"> <!-- קישור לעובדים -->
+                                <i class="fe fe-users fe-16"></i><span class="ml-1 item-text">עובדים</span> <!-- טקסט -->
+                            </a>
+                        </li>
+
+                        <!-- דוחות (תת־תפריט) -->
+                        <li class="nav-item dropdown"> <!-- פריט ראשי -->
+                            <a href="#menuReports" data-toggle="collapse" aria-expanded="false" class="nav-link pl-3 dropdown-toggle"> <!-- כפתור פתיחה -->
+                                <i class="fe fe-bar-chart-2 fe-16"></i><span class="ml-1 item-text">דוחות</span> <!-- טקסט -->
+                            </a>
+                            <ul class="collapse list-unstyled pl-4 w-100" id="menuReports"> <!-- תתי־קישורים -->
+                                <li class='<%: Request.Path.EndsWith("/ReportsMonthly.aspx", System.StringComparison.OrdinalIgnoreCase) ? "active" : "" %>'> <!-- חודשי -->
+                                    <a class="nav-link pl-3" href="<%: ResolveClientUrl("~/AdminManage/Pages/ReportsMonthly.aspx") %>">
+                                        <span class="ml-1">דוח חודשי</span>
+                                    </a>
+                                </li>
+                                <li class='<%: Request.Path.EndsWith("/ReportsYearly.aspx", System.StringComparison.OrdinalIgnoreCase) ? "active" : "" %>'> <!-- שנתי -->
+                                    <a class="nav-link pl-3" href="<%: ResolveClientUrl("~/AdminManage/Pages/ReportsYearly.aspx") %>">
+                                        <span class="ml-1">דוח שנתי</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- הגדרות (תת־תפריט) -->
+                        <li class="nav-item dropdown"> <!-- פריט ראשי -->
+                            <a href="#menuSettings" data-toggle="collapse" aria-expanded="false" class="nav-link pl-3 dropdown-toggle"> <!-- כפתור פתיחה -->
+                                <i class="fe fe-settings fe-16"></i><span class="ml-1 item-text">הגדרות</span> <!-- טקסט -->
+                            </a>
+                            <ul class="collapse list-unstyled pl-4 ו-100" id="menuSettings"> <!-- תתי־קישורים -->
+                                <li class='<%: Request.Path.EndsWith("/Locations.aspx", System.StringComparison.OrdinalIgnoreCase) ? "active" : "" %>'> <!-- מיקומים -->
+                                    <a class="nav-link pl-3" href="<%: ResolveClientUrl("~/AdminManage/Pages/Locations.aspx") %>">
+                                        <span class="ml-1">מיקומים</span>
+                                    </a>
+                                </li>
+                                <li class='<%: Request.Path.EndsWith("/Departments.aspx", System.StringComparison.OrdinalIgnoreCase) ? "active" : "" %>'> <!-- מחלקות -->
+                                    <a class="nav-link pl-3" href="<%: ResolveClientUrl("~/AdminManage/Pages/Departments.aspx") %>">
+                                        <span class="ml-1">מחלקות</span>
+                                    </a>
+                                </li>
+                                <li class='<%: Request.Path.EndsWith("/Roles.aspx", System.StringComparison.OrdinalIgnoreCase) ? "active" : "" %>'> <!-- תפקידים -->
+                                    <a class="nav-link pl-3" href="<%: ResolveClientUrl("~/AdminManage/Pages/Roles.aspx") %>">
+                                        <span class="ml-1">תפקידים</span>
+                                    </a>
+                                </li>
+                                <li class='<%: Request.Path.EndsWith("/Settings.aspx", System.StringComparison.OrdinalIgnoreCase) ? "active" : "" %>'> <!-- הגדרות מערכת -->
+                                    <a class="nav-link pl-3" href="<%: ResolveClientUrl("~/AdminManage/Pages/Settings.aspx") %>">
+                                        <span class="ml-1">הגדרות מערכת</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- יומן מערכת (Audit Logs) -->
+                        <li class='nav-item <%: Request.Path.EndsWith("/AuditLogs.aspx", System.StringComparison.OrdinalIgnoreCase) ? "active" : "" %>'> <!-- הדגשה ללוגים -->
+                            <a class="nav-link pl-3" href="<%: ResolveClientUrl("~/AdminManage/Pages/AuditLogs.aspx") %>"> <!-- קישור ליומן -->
+                                <i class="fe fe-activity fe-16"></i><span class="ml-1 item-text">יומן מערכת</span> <!-- טקסט -->
+                            </a>
+                        </li>
+
+                    </ul>
+                    <!-- ==== סוף קישורים מותאמים ==== -->
+
+                </nav>
+            </aside>
+
+            <!-- ===== Main content ===== -->
+            <main role="main" class="main-content"> <!-- תוכן ראשי -->
+                <div class="container-fluid"> <!-- קונטיינר מלא -->
+                    <div class="row mb-2"> <!-- שורת כותרת + פירורי לחם -->
+                        <div class="col">
+                            <h2 class="h3 mb-0"><asp:ContentPlaceHolder ID="PageTitle" runat="server" /></h2> <!-- כותרת עמוד -->
+                            <nav aria-label="breadcrumb"> <!-- פירורי לחם -->
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a href="<%: ResolveClientUrl("~/AdminManage/Pages/Dashboard.aspx") %>">דאשבורד</a></li> <!-- בית -->
+                                    <li class="breadcrumb-item active" aria-current="page"><asp:ContentPlaceHolder ID="Breadcrumb" runat="server" /></li> <!-- עמוד נוכחי -->
+                                </ol>
+                            </nav>
+                        </div>
+                        <div class="col-auto">
+                            <asp:ContentPlaceHolder ID="PageActions" runat="server" /> <!-- כפתורי פעולה ייחודיים לעמוד -->
+                        </div>
+                    </div>
+
+                    <div class="row"> <!-- תוכן העמוד -->
+                        <div class="col-12">
+                            <asp:ContentPlaceHolder ID="MainCnt" runat="server"></asp:ContentPlaceHolder> <!-- כאן נטען תוכן הדפים -->
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="footer mt-auto py-3"> <!-- פוטר -->
+                    <div class="container-fluid">
+                        <span class="text-muted">ShiftDuty © <%= DateTime.Now.Year %></span> <!-- זכויות יוצרים -->
+                        <asp:ContentPlaceHolder ID="CntFooter" runat="server" /> <!-- הרחבות בפוטר -->
+                    </div>
+                </footer>
+            </main>
+
+        </div> <!-- סוף wrapper -->
+
+        <!-- ===== JS של TinyDash ===== -->
+        <script src="<%: ResolveClientUrl("~/AdminManage/js/jquery.min.js") %>"></script> <!-- jQuery -->
+        <script src="<%: ResolveClientUrl("~/AdminManage/js/popper.min.js") %>"></script> <!-- Popper -->
+        <script src="<%: ResolveClientUrl("~/AdminManage/js/moment.min.js") %>"></script> <!-- Moment -->
+        <script src="<%: ResolveClientUrl("~/AdminManage/js/bootstrap.min.js") %>"></script> <!-- Bootstrap JS -->
+        <script src="<%: ResolveClientUrl("~/AdminManage/js/simplebar.min.js") %>"></script> <!-- Simplebar -->
+        <script src="<%: ResolveClientUrl("~/AdminManage/js/daterangepicker.js") %>"></script> <!-- Date Range Picker -->
+        <script src="<%: ResolveClientUrl("~/AdminManage/js/jquery.stickOnScroll.js") %>"></script> <!-- Sticky on scroll -->
+        <script src="<%: ResolveClientUrl("~/AdminManage/js/tinycolor-min.js") %>"></script> <!-- Tinycolor -->
+        <script src="<%: ResolveClientUrl("~/AdminManage/js/config.js") %>"></script> <!-- קונפיגורציה -->
+        <script src="<%: ResolveClientUrl("~/AdminManage/js/apps.js") %>"></script> <!-- קוד אפליקטיבי -->
+
+        <asp:ContentPlaceHolder ID="CntUnderFooter" runat="server"></asp:ContentPlaceHolder> <!-- אזור הרחבות נוסף -->
+    </form> <!-- סוף הטופס -->
+</body>
+</html>

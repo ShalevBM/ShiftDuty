@@ -1,0 +1,25 @@
+# Visual Studio user-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+bin/
+obj/
+Debug/
+Release/
+
+# Visual Studio working folder
+.vs/
+
+# Database files
+*.mdf
+*.ldf
+
+# Packages folder
+packages/
+
+# Others
+*.log
